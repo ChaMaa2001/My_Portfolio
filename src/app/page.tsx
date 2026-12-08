@@ -160,22 +160,22 @@ export default function Home() {
             <div className="mt-12 flex items-center gap-5 text-zinc-400">
               <span className="text-sm">Find me on</span>
               <a
-                href="#contact"
+                href="https://github.com/ChaMaa2001"
                 aria-label="GitHub profile link to be added"
                 className="transition hover:text-white"
               >
                 <FaGithub size={21} />
               </a>
               <a
-                href="#contact"
+                href="https://www.linkedin.com/in/jmcmbandara/"
                 aria-label="LinkedIn profile link to be added"
                 className="transition hover:text-white"
               >
                 <FaLinkedin size={21} />
               </a>
               <a
-                href="#contact"
-                aria-label="Email contact"
+                href="mailto:chathura12bandara@gmail.com"
+                aria-label="chathura12bandara@gmail.com"
                 className="transition hover:text-white"
               >
                 <Mail size={21} />
