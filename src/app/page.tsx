@@ -1,4 +1,6 @@
 
+import Image from "next/image";
+import { cacheLife } from "next/cache";
 import {
   ArrowDown,
   ArrowDownToLine,
@@ -84,6 +86,12 @@ const projects = [
   },
 ];
 
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
+}
+
 export default function Home() {
   return (
     <main>
@@ -109,7 +117,7 @@ export default function Home() {
           </div>
 
           <a href="#contact" className="primary-button !px-4 !py-2.5">
-            Let's Talk <ArrowUpRight size={16} />
+            Let&apos;s Talk <ArrowUpRight size={16} />
           </a>
         </nav>
       </header>
@@ -127,7 +135,7 @@ export default function Home() {
             </div>
 
             <p className="mb-4 text-lg text-zinc-400">
-              Hello, I'm
+              Hello, I&apos;m
             </p>
 
             <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
@@ -143,7 +151,7 @@ export default function Home() {
             <p className="mt-5 max-w-xl text-base leading-8 text-zinc-400">
               I enjoy building web applications, solving problems through
               technology and creating meaningful digital experiences.
-              I'm also interested in UI/UX design and developing
+              I&apos;m also interested in UI/UX design and developing
               user-friendly interfaces.
             </p>
 
@@ -161,21 +169,25 @@ export default function Home() {
               <span className="text-sm">Find me on</span>
               <a
                 href="https://github.com/ChaMaa2001"
-                aria-label="GitHub profile link to be added"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chathura Bandara on GitHub"
                 className="transition hover:text-white"
               >
                 <FaGithub size={21} />
               </a>
               <a
                 href="https://www.linkedin.com/in/jmcmbandara/"
-                aria-label="LinkedIn profile link to be added"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chathura Bandara on LinkedIn"
                 className="transition hover:text-white"
               >
                 <FaLinkedin size={21} />
               </a>
               <a
                 href="mailto:chathura12bandara@gmail.com"
-                aria-label="chathura12bandara@gmail.com"
+                aria-label="Email chathura12bandara@gmail.com"
                 className="transition hover:text-white"
               >
                 <Mail size={21} />
@@ -183,22 +195,23 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Profile image: add your photo as public/profile.jpg */}
           <div className="mx-auto w-full max-w-[340px]">
             <div className="relative">
               <div className="absolute -inset-5 rounded-full bg-gradient-to-br from-indigo-600/30 to-blue-500/20 blur-3xl" />
 
-              <div
-                role="img"
-                aria-label="Chathura's profile photo placeholder"
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-950 via-zinc-900 to-blue-950"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(to top, rgba(9,9,11,0.65), transparent), url('/profile.jpg')",
-                  backgroundPosition: "center",
-                  backgroundSize: "cover",
-                }}
-              >
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-950 via-zinc-900 to-blue-950">
+                <Image
+                  src="/profile.jpg"
+                  alt="Chathura Bandara"
+                  fill
+                  sizes="(max-width: 768px) 340px, 340px"
+                  preload
+                  className="object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#09090b]/65 via-transparent to-transparent"
+                />
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <p className="text-lg font-semibold">Chathura Bandara</p>
                   <p className="text-sm text-zinc-300">
@@ -228,11 +241,11 @@ export default function Home() {
 
           <div className="mt-8 grid gap-8 md:grid-cols-2">
             <p className="section-description">
-              I'm a Computer Science and Technology undergraduate at
+              I&apos;m a Computer Science and Technology undergraduate at
               Uva Wellassa University of Sri Lanka, interested in software
               development and modern technologies.
               <br /><br />
-              Through academic and group projects, I've gained experience
+              Through academic and group projects, I&apos;ve gained experience
               working with frontend development, backend technologies,
               databases and mobile application development.
             </p>
@@ -240,7 +253,7 @@ export default function Home() {
             <p className="section-description">
               Alongside development, I enjoy UI/UX design, creating
               interfaces and exploring ways to improve user experiences.
-              I'm continuously learning and looking forward to gaining
+              I&apos;m continuously learning and looking forward to gaining
               practical industry experience through an internship.
             </p>
           </div>
@@ -255,7 +268,7 @@ export default function Home() {
             Technologies I <span className="gradient-text">work with.</span>
           </h2>
           <p className="section-description">
-            Technologies and tools I've worked with through my academic
+            Technologies and tools I&apos;ve worked with through my academic
             projects and personal learning.
           </p>
 
@@ -293,7 +306,7 @@ export default function Home() {
         <div className="container">
           <p className="section-label">03 / Featured Work</p>
           <h2 className="section-title">
-            Projects I've <span className="gradient-text">worked on.</span>
+            Projects I&apos;ve <span className="gradient-text">worked on.</span>
           </h2>
           <p className="section-description">
             A selection of academic projects that helped me develop
@@ -411,15 +424,15 @@ export default function Home() {
         <div className="container text-center">
           <p className="section-label">06 / Get In Touch</p>
           <h2 className="section-title">
-            Let's work <span className="gradient-text">together.</span>
+            Let&apos;s work <span className="gradient-text">together.</span>
           </h2>
           <p className="section-description mx-auto">
-            I'm interested in Full-Stack Development and UI/UX Design
+            I&apos;m interested in Full-Stack Development and UI/UX Design
             internship opportunities. Feel free to connect with me.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="mailto:YOUR_EMAIL@example.com" className="primary-button">
+            <a href="mailto:chathura12bandara@gmail.com" className="primary-button">
               <Mail size={17} /> Contact Me
             </a>
             <a href="#home" className="secondary-button">
@@ -428,8 +441,28 @@ export default function Home() {
           </div>
 
           <div className="mt-10 flex justify-center gap-6 text-sm text-zinc-400">
-            <span>LinkedIn profile to be added</span>
-            <span>GitHub profile to be added</span>
+            <a
+              href="https://www.linkedin.com/in/jmcmbandara/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-white"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/ChaMaa2001"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-white"
+            >
+              GitHub
+            </a>
+            <a
+              href="mailto:chathura12bandara@gmail.com"
+              className="transition hover:text-white"
+            >
+              chathura12bandara@gmail.com
+            </a>
           </div>
         </div>
       </section>
@@ -438,7 +471,7 @@ export default function Home() {
       <footer className="border-t border-white/10 py-7">
         <div className="container flex flex-col items-center justify-between gap-3 text-center sm:flex-row">
           <p className="text-sm text-zinc-500">
-            © {new Date().getFullYear()} Chathura Bandara.
+            © <CopyrightYear /> Chathura Bandara.
             All rights reserved.
           </p>
           <p className="text-sm text-zinc-500">

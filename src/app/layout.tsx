@@ -13,6 +13,18 @@ export const metadata: Metadata = {
     "UI/UX Designer",
     "Developer Portfolio",
   ],
+  openGraph: {
+    title: "Chathura Bandara | Full-Stack Developer",
+    description:
+      "Personal portfolio of Chathura Bandara, an aspiring Full-Stack Developer and UI/UX enthusiast.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Chathura Bandara | Full-Stack Developer",
+    description:
+      "Personal portfolio of Chathura Bandara, an aspiring Full-Stack Developer and UI/UX enthusiast.",
+  },
 };
 
 export default function RootLayout({
